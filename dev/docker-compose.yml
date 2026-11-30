@@ -1,4 +1,4 @@
-version: '2'
+name: mapasculturais-dev
 services:
   mapas:
     env_file:
@@ -8,7 +8,7 @@ services:
       dockerfile: docker/Dockerfile
     command: /var/www/dev/start.sh
     ports:
-      - "80:80"
+      - "${MAPAS_HTTP_PORT:-8080}:80"
     volumes:
       - ./.env:/.env      
       - ./docker/php.ini:/usr/local/etc/php/php.ini
@@ -99,7 +99,7 @@ services:
       - POSTGRES_USER=mapas
       - POSTGRES_DB=mapas
     ports:
-      - "5432:5432"
+      - "${MAPAS_DB_PORT:-5435}:5432"
     volumes:
       - ./docker-data/postgres:/var/lib/postgresql/data
       - ./db:/docker-entrypoint-initdb.d
